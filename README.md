@@ -25,15 +25,19 @@ npm start
 
 ## Content cache invalidation
 
-`POST /api/clear-cache` immediately expires one or more Contentful cache tags.
-Send the server-side `REVALIDATE_SECRET` as a bearer token:
+`POST /api/cache/revalidate` immediately expires one or more Contentful cache
+tags. Set server-side `API_CACHE_TOKEN` in `.env.local` and your deployment
+environment, then send it as a Basic authorization token. The token is the raw
+secret value (not base64-encoded):
 
 ```shell
-curl -X POST http://localhost:3000/api/clear-cache \
-  -H "Authorization: Bearer $REVALIDATE_SECRET" \
+curl --location http://localhost:3000/api/cache/revalidate \
+  -H "Authorization: Basic $API_CACHE_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"tags":["contentful-books","contentful-blog-posts"]}'
 ```
+
+`POST /api/clear-cache` remains available as an alias.
 
 Supported tags are `contentful-books`, `contentful-pages`, `contentful-events`,
 `contentful-blog-posts`, and `contentful-social-media`. The secret must be set
