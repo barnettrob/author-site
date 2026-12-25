@@ -46,19 +46,6 @@
   }
 }
 
-@keyframes button-star-twinkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0.55) rotate(0deg);
-  }
-  45%,
-  55% {
-    opacity: 0.95;
-    transform: scale(1) rotate(45deg);
-  }
-}
-
 body {
   font-family: 'LexendDeca';
   font-size: 22px;
@@ -241,27 +228,9 @@ body {
     color: var(--color-primary) !important;
   }
   .btn-outline-primary {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
     color: var(--color-on-primary) !important;
     border-color: transparent !important;
     background: var(--color-brand-gradient) !important;
-
-    &::after {
-      content: "";
-      position: absolute;
-      top: 8px;
-      right: 12px;
-      width: 10px;
-      height: 10px;
-      background:
-        linear-gradient(transparent 43%, rgba(255, 255, 255, 0.95) 49% 51%, transparent 57%),
-        linear-gradient(90deg, transparent 43%, rgba(255, 255, 255, 0.95) 49% 51%, transparent 57%);
-      pointer-events: none;
-      animation: button-star-twinkle 3.8s ease-in-out infinite;
-    }
-
     &:hover {
       color: var(--color-on-primary) !important;
       filter: brightness(0.9);
@@ -322,8 +291,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   body .navbar::before,
-  body .navbar::after,
-  body .btn-outline-primary::after {
+  body .navbar::after {
     animation: none;
   }
 }
