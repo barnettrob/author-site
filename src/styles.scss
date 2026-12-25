@@ -124,9 +124,10 @@ body {
         }
       }
       .book-cover {
+        width: 245px;
         min-width: 245px;
         max-width: 100%;
-        object-fit: contain;
+        object-fit: cover;
       }
       .book-detail-cover {
         width: 336px;
