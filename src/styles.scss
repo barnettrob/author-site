@@ -30,6 +30,9 @@ body {
     background-color: #564d46 !important;
     background-color: #2E5A84 !important;
     background-color: #116B91 !important;
+    .book-dropdown {
+      position: relative;
+    }
     a {
       color: #e8dda6 !important;
       color: #ded4ae !important;
@@ -120,8 +123,13 @@ body {
           color: #606060;
         }
       }
-      .gatsby-image-wrapper {
+      .book-cover {
         min-width: 245px;
+        max-width: 100%;
+        object-fit: contain;
+      }
+      .book-detail-cover {
+        width: 336px;
       }
     }
     main.content-wrapper {
@@ -146,6 +154,10 @@ body {
     }
     .picture {
       width: 35%;
+      img {
+        width: 100%;
+        height: auto;
+      }
     }
   }
   @media (max-width: 767px) {

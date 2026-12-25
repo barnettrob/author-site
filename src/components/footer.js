@@ -1,7 +1,6 @@
-import React from "react";
 import SocialMedia from "./socialMedia";
 
-const Footer = () => {
+const Footer = async () => {
   const date = new Date();
   const year = date.getFullYear();
   return (

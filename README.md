@@ -1,47 +1,40 @@
-# Author Site
+# Maija Barnett Author Site
 
-## 🚀 Quick start
+This site uses Next.js App Router. Pages render on the server, and Contentful
+content is fetched with tagged server-side caching.
 
-1.  **Create a Gatsby site.**
+## Development
 
-    Use the Gatsby CLI to create a new site, specifying the minimal starter.
+Install dependencies and run the development server:
 
-    ```shell
-    # create a new Gatsby site using the minimal starter
-    npm init gatsby
-    ```
+```shell
+npm install
+npm run dev
+```
 
-2.  **Start developing.**
+The site runs at [http://localhost:3000](http://localhost:3000). Set
+`CONTENTFUL_SPACEID` and `CONTENTFUL_ACCESS_TOKEN` in `.env.local`; Next.js also
+loads `.env.development` when running in development mode.
 
-    Navigate into your new site’s directory and start it up.
+## Production
 
-    ```shell
-    cd my-gatsby-site/
-    npm run develop
-    ```
+```shell
+npm run build
+npm start
+```
 
-3.  **Open the code and start customizing!**
+## Content cache invalidation
 
-    Your site is now running at http://localhost:8000!
+`POST /api/clear-cache` immediately expires one or more Contentful cache tags.
+Send the server-side `REVALIDATE_SECRET` as a bearer token:
 
-    Edit `src/pages/index.js` to see your site update in real-time!
+```shell
+curl -X POST http://localhost:3000/api/clear-cache \
+  -H "Authorization: Bearer $REVALIDATE_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"tags":["contentful-books","contentful-blog-posts"]}'
+```
 
-4.  **Learn more**
-
-    - [Documentation](https://www.gatsbyjs.com/docs/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Tutorials](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Guides](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [API Reference](https://www.gatsbyjs.com/docs/api-reference/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Plugin Library](https://www.gatsbyjs.com/plugins?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Cheat Sheet](https://www.gatsbyjs.com/docs/cheat-sheet/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-## 🚀 Quick start (Gatsby Cloud)
-
-Deploy this starter with one click on [Gatsby Cloud](https://www.gatsbyjs.com/cloud/):
-
-[<img src="https://www.gatsbyjs.com/deploynow.svg" alt="Deploy to Gatsby Cloud">](https://www.gatsbyjs.com/dashboard/deploynow?url=https://github.com/gatsbyjs/gatsby-starter-minimal)
+Supported tags are `contentful-books`, `contentful-pages`, `contentful-events`,
+`contentful-blog-posts`, and `contentful-social-media`. The secret must be set
+in the deployment environment and must not use a `NEXT_PUBLIC_` prefix.
