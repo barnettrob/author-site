@@ -37,8 +37,6 @@ curl --location http://localhost:3000/api/cache/revalidate \
   -d '{"tags":["contentful-books","contentful-blog-posts"]}'
 ```
 
-`POST /api/clear-cache` remains available as an alias.
-
 Supported tags are `contentful-books`, `contentful-pages`, `contentful-events`,
 `contentful-blog-posts`, and `contentful-social-media`. The secret must be set
 in the deployment environment and must not use a `NEXT_PUBLIC_` prefix.

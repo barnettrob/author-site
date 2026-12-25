@@ -2,35 +2,29 @@ import { notFound } from "next/navigation";
 import Books from "../../components/books";
 import { getBooks } from "../../lib/contentful";
 
-const BOOK_PATHS = new Set([
-  "heart-like-a-broken-arrow",
-  "in-the-minds-of-wolves",
-  "like-water-for-dragons",
-  "my-fake-sea",
-  "reaching-for-venus",
-  "song-im-in",
-]);
+function getBookSlug(urlPath) {
+  if (typeof urlPath !== "string") return null;
 
-export function generateStaticParams() {
-  return [...BOOK_PATHS].map(book => ({ book }));
+  const segments = urlPath.split("/").filter(Boolean);
+  return segments.length === 1 ? segments[0] : null;
+}
+
+export async function generateStaticParams() {
+  const books = await getBooks();
+  return books
+    .map(book => getBookSlug(book.urlPath))
+    .filter(Boolean)
+    .map(book => ({ book }));
 }
 
 export const revalidate = 3600;
+export const dynamicParams = true;
 
 export default async function BookPage({ params }) {
   const { book: slug } = await params;
-  if (!BOOK_PATHS.has(slug)) notFound();
 
   const books = await getBooks();
-  const title = {
-    "heart-like-a-broken-arrow": "Heart Like a Broken Arrow",
-    "in-the-minds-of-wolves": "In the Minds of Wolves",
-    "like-water-for-dragons": "Like Water for Dragons",
-    "my-fake-sea": "My Fake Sea",
-    "reaching-for-venus": "Reaching for Venus",
-    "song-im-in": "The Song I'm In",
-  }[slug];
-  const book = books.find(entry => entry.title === title);
+  const book = books.find(entry => getBookSlug(entry.urlPath) === slug);
   if (!book) notFound();
 
   return <Books book={book} />;

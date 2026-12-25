@@ -35,6 +35,9 @@ const Header = () => {
                   id="book-nav-dropdown"
                   className="book-dropdown"
                 >
+                  <NavDropdown.Item href="/wondrous-world-of-margot-mccree">
+                    The Wondrous World of Margot McCree
+                  </NavDropdown.Item>
                   <NavDropdown.Item href="/my-fake-sea">
                     My Fake Sea
                   </NavDropdown.Item>
