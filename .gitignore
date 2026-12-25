@@ -1,7 +1,10 @@
 node_modules/
-# gatsby files
 .cache/
-public
+.next/
+public/*
+!public/fonts/
+public/fonts/*
+!public/fonts/*.ttf
 
 # Logs
 logs

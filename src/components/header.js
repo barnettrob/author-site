@@ -1,8 +1,9 @@
+"use client";
+
 import React, { useState } from "react";
 import { Container, Nav, Navbar, NavLink } from 'react-bootstrap';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import Logo from "./logo";
-import CloseButton from "react-bootstrap/CloseButton";
 
 const Header = () => {
   const [expanded, setExpanded] = useState(false)
@@ -19,7 +20,7 @@ const Header = () => {
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="responsive-navbar-nav">
             {expanded && (
-              <CloseButton />
+              <span className="btn-close" aria-hidden="true" />
             )}
           </Navbar.Toggle>
           <Navbar.Collapse id="responsive-navbar-nav">
@@ -29,12 +30,14 @@ const Header = () => {
                 >
                   About
                 </NavLink>
-                {/* <NavLink
-                  href="/blogs"
+                <NavDropdown
+                  title="Books"
+                  id="book-nav-dropdown"
+                  className="book-dropdown"
                 >
-                  Blog
-                </NavLink> */}
-                <NavDropdown title="Books" id="book-nav-dropdown">
+                  <NavDropdown.Item href="/wondrous-world-of-margot-mccree">
+                    The Wondrous World of Margot McCree
+                  </NavDropdown.Item>
                   <NavDropdown.Item href="/my-fake-sea">
                     My Fake Sea
                   </NavDropdown.Item>

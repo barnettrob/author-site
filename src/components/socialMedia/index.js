@@ -1,56 +1,31 @@
-import React from "react";
-import { useStaticQuery, graphql } from "gatsby";
 import FacebookIcon from "./icons/facebook";
 import GoodReadsIcon from "./icons/goodreads";
 import InstagramIcon from "./icons/instagram";
 import TwitterIcon from "./icons/twitter";
+import { getSocialMedia } from "../../lib/contentful";
 
-const SocialMedia = () => {
-    const data = useStaticQuery(graphql`
-    {
-        allContentfulSocialMedia(filter: {show: {eq: true}}) {
-          edges {
-            node {
-              svgIdentifier
-              title
-              id
-              url
-            }
-          }
-        }
-      }
-  `)
+const icons = {
+    facebook: FacebookIcon,
+    goodreads: GoodReadsIcon,
+    instagram: InstagramIcon,
+    twitter: TwitterIcon,
+};
 
-    let svgIcon  = <></>
-
+const SocialMedia = async () => {
+    const socialMedia = await getSocialMedia();
     return (
         <>
-            {data.allContentfulSocialMedia.edges.map(social => {
-                switch (social.node.svgIdentifier) {
-                    case 'facebook':
-                        svgIcon = <FacebookIcon />
-                        break;
-                    case 'goodreads':
-                        svgIcon = <GoodReadsIcon />
-                        break;
-                    case 'instagram':
-                        svgIcon = <InstagramIcon />
-                        break;
-                    case 'twitter':
-                        svgIcon = <TwitterIcon />
-                        break;
-                    default:
-                        svgIcon = <></>
-                }
+            {socialMedia.map(social => {
+                const Icon = icons[social.svgIdentifier];
                 return (
-                    <li className="p-3" key={social.node.id}>
-                    <a 
-                        href={social.node.url}
-                        className="text-decoration-none text-muted"
-                    >
-                        {svgIcon}
-                        {social.node.title}
-                    </a>
+                    <li className="p-3" key={social.id}>
+                        <a
+                            href={social.url}
+                            className="text-decoration-none text-muted"
+                        >
+                            {Icon && <Icon />}
+                            {social.title}
+                        </a>
                     </li>
                 )
         })}
